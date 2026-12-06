@@ -2,21 +2,21 @@
     <div class="navbar" [class.menu-open]="isMenuOpen">
         <div class="mx-auto grid w-full max-w-7xl grid-cols-[auto_1fr_auto] items-center gap-4 px-4 py-5 sm:px-6 lg:px-10">
             <a class="brand" href="#home">
-                <span class="name">Personal</span>
+                <span class="name">Laxman Vennam</span>
             </a>
 
             <nav class="hidden justify-center gap-6 text-sm md:flex" id="primary-navigation" aria-label="Primary navigation">
-                <a class="nav-link" href="#about">About Me</a>
-                <a class="nav-link" href="#experience">Experience</a>
-                <a class="nav-link" href="#projects">Projects</a>
-                <a class="nav-link" href="#skills">Skills</a>
+                <a class="nav-link" href="#services">Services</a>
+                <a class="nav-link" href="#projects">Work</a>
+                <a class="nav-link" href="#process">Process</a>
+                <a class="nav-link" href="#about">About</a>
                 <a class="nav-link" href="#contact">Contact</a>
             </nav>
 
             <div class="flex items-center justify-end gap-2">
-                <button class="resume hidden md:inline-flex" (click)="openResume()">
-                    Resume
-                </button>
+                <a class="resume hidden md:inline-flex" href="#contact">
+                    Get a quote
+                </a>
 
                 <button
                     class="menu-toggle grid h-11 w-11 place-items-center rounded-xl border border-[#0b0b0b] bg-white text-[#0b0b0b] md:hidden"
@@ -40,12 +40,11 @@
 
         @if (isMenuOpen) {
         <nav id="mobile-nav" class="flex flex-col gap-1 border-t border-black/10 px-4 pb-4 pt-2 text-sm md:hidden" aria-label="Mobile navigation">
-            <a class="mobile-nav-link" href="#about" (click)="closeMenu()">About Me</a>
-            <a class="mobile-nav-link" href="#experience" (click)="closeMenu()">Experience</a>
-            <a class="mobile-nav-link" href="#projects" (click)="closeMenu()">Projects</a>
-            <a class="mobile-nav-link" href="#skills" (click)="closeMenu()">Skills</a>
-            <a class="mobile-nav-link" href="#contact" (click)="closeMenu()">Contact</a>
-            <button class="resume mt-2 w-full justify-center" (click)="openResume(); closeMenu()">Resume</button>
+            <a class="mobile-nav-link" href="#services" (click)="closeMenu()">Services</a>
+            <a class="mobile-nav-link" href="#projects" (click)="closeMenu()">Work</a>
+            <a class="mobile-nav-link" href="#process" (click)="closeMenu()">Process</a>
+            <a class="mobile-nav-link" href="#about" (click)="closeMenu()">About</a>
+            <a class="resume mt-2 w-full justify-center" href="#contact" (click)="closeMenu()">Get a quote</a>
         </nav>
         }
     </div>
@@ -64,20 +63,22 @@
     @if (portfolio) {
     <main>
         <app-home [portfolio]="portfolio"></app-home>
+        <app-services [portfolio]="portfolio"></app-services>
         <app-about [portfolio]="portfolio"></app-about>
+        <app-projects [portfolio]="portfolio"></app-projects>
+        <app-process [portfolio]="portfolio"></app-process>
         <app-experience [portfolio]="portfolio"></app-experience>
         <app-skills [portfolio]="portfolio"></app-skills>
-        <app-projects [portfolio]="portfolio"></app-projects>
         <app-contact [portfolio]="portfolio"></app-contact>
     </main>
 
     <footer class="footer">
         <a class="brand" href="#home">
             <img src="assets/icons/logo.svg" alt="Logo" class="logo">
-            <span class="name">Personal</span>
+            <span class="name">Laxman Vennam</span>
         </a>
         <div>
-            <span> All rights reserved.</span>
+            <span>&copy; {{ currentYear }} Laxman Reddy Vennam. Full-stack development for US and UK clients.</span>
         </div>
     </footer>
 

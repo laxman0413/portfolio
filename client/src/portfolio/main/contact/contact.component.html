@@ -1,36 +1,51 @@
 <section id="contact" class="section-card contact-grid">
     <form class="contact-form" [formGroup]="contactForm" (ngSubmit)="submitContactForm()">
         <div class="input">
-            <input type="text" formControlName="name" placeholder="Your name" />
+            <input type="text" formControlName="name" placeholder="Your name" autocomplete="name" aria-label="Your name" />
             @if (isInvalid('name')) {
             <small>Name is required.</small>
             }
         </div>
 
         <div class="input">
-            <input type="email" formControlName="email" placeholder="Email" />
+            <input type="email" formControlName="email" placeholder="Work email" autocomplete="email" aria-label="Work email" />
             @if (isInvalid('email')) {
             <small>A valid email is required.</small>
             }
         </div>
 
-        <div class="input">
-            <input type="text" formControlName="subject" placeholder="Subject" />
-            @if (isInvalid('subject')) {
-            <small>Subject Cannot be empty.</small>
-            }
+        <div class="input-row">
+            <div class="input">
+                <label class="sr-only" for="budget">Budget</label>
+                <select id="budget" formControlName="budget">
+                    <option value="">Budget (optional)</option>
+                    @for (option of budgetOptions; track option) {
+                    <option [value]="option">{{ option }}</option>
+                    }
+                </select>
+            </div>
+
+            <div class="input">
+                <label class="sr-only" for="timeline">Timeline</label>
+                <select id="timeline" formControlName="timeline">
+                    <option value="">Timeline (optional)</option>
+                    @for (option of timelineOptions; track option) {
+                    <option [value]="option">{{ option }}</option>
+                    }
+                </select>
+            </div>
         </div>
 
         <div class="input">
-            <textarea rows="6" formControlName="message" placeholder="How can I help you?"></textarea>
+            <textarea rows="6" formControlName="message" placeholder="What are you building, and what does success look like?"></textarea>
             @if (isInvalid('message')) {
-            <small>Message must be at least 20 characters.</small>
+            <small>A couple of sentences helps: at least 20 characters.</small>
             }
         </div>
 
         <div class="contact-actions">
             <button class="button primary submit-button" type="submit" [disabled]="submitState === 'sending'">
-                {{ submitState === 'sending' ? 'Sending...' : 'Get In Touch' }}
+                {{ submitState === 'sending' ? 'Sending...' : 'Send project details' }}
             </button>
 
             <div class="social-links" aria-label="Social links">
@@ -52,11 +67,6 @@
                     </svg>
                 </a>
 
-                <a class="social-link" href="#home" aria-label="Home">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M12 3.2 3.5 10v11.3h5.4v-6.4h5.2v6.4h5.4V10L12 3.2Zm0 3 6 4.8v8.3h-2.4v-6.4H8.4v6.4H6V11L12 6.2Z"/>
-                    </svg>
-                </a>
             </div>
         </div>
 
@@ -69,18 +79,21 @@
 
     <div class="contact-details">
         <div class="headline-block">
-            <p class="eyebrow"><span>Let's</span><span class="outline">talk</span><span>for</span></p>
-            <h2>Something special</h2>
+            <p class="eyebrow"><span>Let's</span><span class="outline">build</span><span>your</span></p>
+            <h2>Next project</h2>
             <p class="sub-text">
-                I seek to push the limits of creativity to create high-engaging, user-friendly, and memorable interactive experiences.
+                Tell me what you need and I'll reply within one business day with questions or a fixed quote. Prefer to talk? Book a free 20-minute call.
             </p>
         </div>
 
         <div class="contact-meta">
+            <a class="booking-link" [href]="bookingHref" [attr.target]="portfolio.freelance.bookingUrl ? '_blank' : null" rel="noreferrer">
+                {{ portfolio.freelance.bookingLabel }} &rarr;
+            </a>
             <a class="contact-email" href="mailto:{{ portfolio.personal.email }}">
                 {{ portfolio.personal.email }}
             </a>
-            <p class="contact-phone">{{ portfolio.personal.phone }}</p>
+            <p class="contact-note">{{ portfolio.freelance.timezone }}</p>
         </div>
     </div>
 

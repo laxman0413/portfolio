@@ -1,32 +1,41 @@
 <section id="projects" class="projects-section">
 	<div class="projects-header">
-		<h2 class="section-title">My <strong>Projects</strong></h2>
+		<h2 class="section-title">Selected <strong>Work</strong></h2>
+		<p class="section-sub">Real problems, what I built, and what changed.</p>
 	</div>
 
 	<div class="projects-container">
 		@for (project of portfolio.projects; track project.name; let idx = $index) {
-			<article class="project-item" [class.reverse]="idx % 2 === 1">
-				@if (project.image) {
-					<div class="project-image">
-						<img [src]="project.image" [alt]="project.name" />
-					</div>
+			<article class="case-card">
+				<div class="case-top">
+					<span class="project-number">{{ idx + 1 < 10 ? '0' : '' }}{{ idx + 1 }}</span>
+					@if (project.type) {
+						<span class="case-type">{{ project.type }}</span>
+					}
+				</div>
+				<h3 class="project-title">{{ project.name }}</h3>
+
+				@if (project.problem) {
+					<dl class="case-body">
+						<div><dt>Problem</dt><dd>{{ project.problem }}</dd></div>
+						<div><dt>What I built</dt><dd>{{ project.solution }}</dd></div>
+						<div class="case-result"><dt>Result</dt><dd>{{ project.result }}</dd></div>
+					</dl>
+				} @else {
+					<p class="project-description">{{ project.description }}</p>
 				}
 
-				<div class="project-content">
-					<span class="project-number">{{idx+1}}</span>
-					<div class="content-inner">
-						<h3 class="project-title">{{ project.name }}</h3>
-						<p class="project-description">{{ project.description }}</p>
-
-						@if (project.github) {
-							<a class="project-link" [href]="project.github" target="_blank" rel="noreferrer" aria-label="View project">
-								<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-									<path d="M7 17H17V7H7V17ZM7 3H17V5H7V3ZM7 19H17V21H7V19Z" fill="currentColor"/>
-								</svg>
-							</a>
+				@if (project.tech_stack?.length) {
+					<ul class="case-stack">
+						@for (tech of project.tech_stack; track tech) {
+							<li>{{ tech }}</li>
 						}
-					</div>
-				</div>
+					</ul>
+				}
+
+				@if (project.github) {
+					<a class="project-link" [href]="project.github" target="_blank" rel="noreferrer">View code on GitHub &rarr;</a>
+				}
 			</article>
 		}
 	</div>

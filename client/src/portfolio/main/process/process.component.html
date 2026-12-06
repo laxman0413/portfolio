@@ -1,0 +1,23 @@
+<section id="process" class="process-section">
+	<h2 class="section-title">How We'll <strong>Work</strong></h2>
+
+	<ol class="process-steps">
+		@for (item of portfolio.freelance.process; track item.step; let idx = $index) {
+			<li class="process-step">
+				<span class="step-number">{{ idx + 1 }}</span>
+				<h3>{{ item.step }}</h3>
+				<p>{{ item.description }}</p>
+			</li>
+		}
+	</ol>
+
+	<div class="faq">
+		<h3 class="faq-title">Common questions</h3>
+		@for (faq of portfolio.freelance.faqs; track faq.q) {
+			<details class="faq-item">
+				<summary>{{ faq.q }}</summary>
+				<p>{{ faq.a }}</p>
+			</details>
+		}
+	</div>
+</section>

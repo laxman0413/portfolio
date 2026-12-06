@@ -8,7 +8,41 @@ export interface PortfolioData {
   skills: Skills[];
   achievements: AchievementEntry[];
   meta: PortfolioMeta;
-  resumeUrl: string;
+  freelance: FreelanceDetails;
+  resumeUrl?: string;
+}
+
+export interface FreelanceStat {
+  value: string;
+  label: string;
+}
+
+export interface ServiceEntry {
+  title: string;
+  description: string;
+  deliverables: string[];
+}
+
+export interface ProcessStep {
+  step: string;
+  description: string;
+}
+
+export interface FaqEntry {
+  q: string;
+  a: string;
+}
+
+export interface FreelanceDetails {
+  headline: string;
+  availability: string;
+  timezone: string;
+  bookingUrl: string;
+  bookingLabel: string;
+  stats: FreelanceStat[];
+  services: ServiceEntry[];
+  process: ProcessStep[];
+  faqs: FaqEntry[];
 }
 
 export interface PersonalDetails {
@@ -60,6 +94,9 @@ export interface ProjectEntry {
   type?: string;
   github?: string | null;
   image?: string;
+  problem?: string;
+  solution?: string;
+  result?: string;
 }
 export interface Skills {
   name: string;
@@ -79,8 +116,7 @@ export interface PortfolioMeta {
   total_experience_years: number;
   domain_focus: string[];
   open_to: string[];
-  target_roles: string[];
-  target_companies: string[];
+  target_clients?: string[];
   profile_generated: string;
 }
 
@@ -89,6 +125,8 @@ export interface ContactPayload {
   email: string;
   subject: string;
   message: string;
+  budget?: string;
+  timeline?: string;
 }
 
 export interface ContactResponse {

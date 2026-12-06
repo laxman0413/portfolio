@@ -9,6 +9,8 @@ import { ProjectsComponent } from '../projects/projects.component';
 import { SkillsComponent } from '../skills/skills.component';
 import { ContactComponent } from '../contact/contact.component';
 import { ChatWidgetComponent } from '../chat-widget/chat-widget.component';
+import { ServicesComponent } from '../services/services.component';
+import { ProcessComponent } from '../process/process.component';
 
 import { PortfolioData } from '../../data/portfolio.models';
 import { PortfolioService } from '../../data/portfolio.service';
@@ -25,6 +27,8 @@ import { PortfolioService } from '../../data/portfolio.service';
     SkillsComponent,
     ContactComponent,
     ChatWidgetComponent,
+    ServicesComponent,
+    ProcessComponent,
   ],
   templateUrl: './main.component.html',
   styleUrl: './main.component.scss',
@@ -45,7 +49,6 @@ export class MainComponent implements OnInit {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (data:PortfolioData) => {
-          console.log('Portfolio data loaded:', data);
           this.portfolio = data;
           this.loading = false;
         },
@@ -54,10 +57,6 @@ export class MainComponent implements OnInit {
           this.loading = false;
         },
       });
-  }
-
-  openResume(): void {
-    window.open(this.portfolio?.resumeUrl, '_blank');
   }
 
   toggleMenu(): void {

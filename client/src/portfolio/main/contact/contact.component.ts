@@ -20,17 +20,27 @@ export class ContactComponent implements OnInit {
   private readonly formBuilder = inject(FormBuilder);
   private readonly destroyRef = inject(DestroyRef);
 
+  readonly budgetOptions = ['Under $1,000', '$1,000 to $3,000', '$3,000 to $8,000', '$8,000+', 'Monthly retainer', 'Not sure yet'];
+  readonly timelineOptions = ['As soon as possible', 'Within a month', '1 to 3 months', 'Flexible'];
+
   submitMessage = '';
   submitState: 'idle' | 'sending' | 'success' | 'error' = 'idle';
 
   readonly contactForm = this.formBuilder.nonNullable.group({
     name: ['', [Validators.required, Validators.minLength(2)]],
     email: ['', [Validators.required, Validators.email]],
-    subject: ['Portfolio inquiry', [Validators.required, Validators.minLength(3)]],
+    subject: ['New project inquiry'],
+    budget: [''],
+    timeline: [''],
     message: ['', [Validators.required, Validators.minLength(20)]],
   });
 
   ngOnInit(): void {}
+
+  /** External booking page when configured, otherwise the on-page form. */
+  get bookingHref(): string {
+    return this.portfolio?.freelance.bookingUrl || '#contact';
+  }
 
   submitContactForm(): void {
     if (this.contactForm.invalid) {
@@ -47,11 +57,13 @@ export class ContactComponent implements OnInit {
       .subscribe({
         next: (response) => {
           this.submitState = 'success';
-          this.submitMessage = response.message;
+          this.submitMessage = response.message || "Thanks! I'll get back to you within one business day.";
           this.contactForm.reset({
             name: '',
             email: '',
-            subject: 'Portfolio inquiry',
+            subject: 'New project inquiry',
+            budget: '',
+            timeline: '',
             message: '',
           });
         },
@@ -59,12 +71,12 @@ export class ContactComponent implements OnInit {
           this.submitState = 'error';
           this.submitMessage =
             error.error?.message ||
-            'The message could not be sent. Check the server SMTP settings.';
+            `Sorry, the form didn't go through. Please email me directly at ${this.portfolio.personal.email}.`;
         },
       });
   }
 
-  isInvalid(controlName: 'name' | 'email' | 'subject' | 'message'): boolean {
+  isInvalid(controlName: 'name' | 'email' | 'message'): boolean {
     const control = this.contactForm.controls[controlName];
     return control.invalid && (control.dirty || control.touched);
   }
