@@ -1,0 +1,26 @@
+<section id="services" class="services-section">
+	<div class="services-header">
+		<h2 class="section-title">How I Can <strong>Help</strong></h2>
+		<p class="section-sub">Pick a fixed-price project or ongoing monthly support. Every engagement includes a written scope, weekly demos and full code ownership.</p>
+	</div>
+
+	<div class="services-grid">
+		@for (service of portfolio.freelance.services; track service.title; let idx = $index) {
+			<article class="service-card">
+				<span class="service-number">0{{ idx + 1 }}</span>
+				<h3 class="service-title">{{ service.title }}</h3>
+				<p class="service-description">{{ service.description }}</p>
+				<ul class="service-deliverables">
+					@for (item of service.deliverables; track item) {
+						<li>{{ item }}</li>
+					}
+				</ul>
+			</article>
+		}
+	</div>
+
+	<div class="services-cta">
+		<p>Not sure which one fits? Tell me what you're trying to do and I'll suggest the simplest route.</p>
+		<a class="cta" href="#contact">Get a free quote</a>
+	</div>
+</section>

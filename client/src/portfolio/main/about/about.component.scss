@@ -54,3 +54,6 @@
 		line-height: 1.7;
 	}
 }
+:host ::ng-deep .about-me p {
+	margin: 0 0 1rem;
+}

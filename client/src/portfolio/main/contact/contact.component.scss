@@ -18,11 +18,27 @@
 		max-width: 32rem;
 		min-width: 0;
 
+		.input-row {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 0.75rem;
+		}
+
+		.sr-only {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip: rect(0 0 0 0);
+			white-space: nowrap;
+		}
+
 		.input {
 			width: 100%;
 			padding-block-end: 0.95rem;
 
 			input,
+			select,
 			textarea {
 				width: 100%;
 				border: 1px solid #202020;
@@ -68,7 +84,10 @@
 
 		.submit-button {
 			width: fit-content;
-			height: 2.25rem;
+			height: 2.5rem;
+			padding: 0 1.1rem;
+			font-weight: 600;
+			cursor: pointer;
 			border-radius: 0;
 			background: #0b0b0b;
 			color: #ffffff;
@@ -181,8 +200,24 @@
 			flex-direction: column;
 			gap: 0.35rem;
 
-			.contact-email,
-			.contact-phone {
+			.booking-link {
+				width: fit-content;
+				margin-bottom: 0.75rem;
+				padding: 0.8rem 1.4rem;
+				background: #0b0b0b;
+				color: #ffffff;
+				font-weight: 600;
+				text-decoration: none;
+			}
+
+			.contact-note {
+				margin: 0.5rem 0 0;
+				color: #747a84;
+				font-size: 0.9rem;
+				line-height: 1.5;
+			}
+
+			.contact-email {
 				margin: 0;
 				font-size: clamp(1.45rem, 2.5vw, 2rem);
 				line-height: 1.15;

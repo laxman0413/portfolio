@@ -10,10 +10,10 @@
     },
     "github": "https://github.com/laxman0413",
     "linkedin": "https://linkedin.com/in/laxman-reddy-vennam",
-    "role": "Software Engineer"
+    "role": "Full-Stack Developer"
   },
-  "summary": "Software Engineer with 1.5+ years of experience building full-stack web apps, REST APIs, and microservices for multi-tenant SaaS platforms used by millions — currently at Keka HR, previously at Darwinbox.",
-  "detailedSummary": "<div class=\"about-me\">\n  <p>\n    I'm a Software Engineer with 1.5+ years of experience building full-stack web applications, REST APIs, and microservices for multi-tenant SaaS platforms used by millions of people. I currently work at <strong>Keka HR</strong>, building features across an Angular frontend and .NET backend for an HRMS product used by 4,000+ client organizations, and previously spent over a year at <strong>Darwinbox</strong> building fault-tolerant backend services and AI-powered HR tooling for a platform serving 3M+ users.\n  </p>\n\n  <p>\n    I'm comfortable across the stack — C#/.NET, Node.js, Angular, React, TypeScript, and SQL/NoSQL databases — with hands-on experience in microservices, event-driven systems (Kafka), CI/CD, automated testing, and production on-call support. I've also built LLM- and RAG-powered pipelines that turn unstructured documents into structured, actionable data.\n  </p>\n\n  <p>\n    I hold a Bachelor's degree in Computer Science from VNR Vignana Jyothi Institute of Engineering &amp; Technology, where I graduated as a Gold Medalist. I enjoy solving hard engineering problems and shipping production-grade software — and I'm always exploring how AI tooling, including the chat assistant on this page, can make software (and portfolios) more useful.\n  </p>\n</div>",
+  "summary": "I've built production software for SaaS platforms serving 3M+ users. You get the same engineering standards on your project, with a fixed quote, weekly demos and code you fully own.",
+  "detailedSummary": "<div class=\"about-me\">\n  <p>I'm Laxman, a full-stack developer who builds web applications, APIs and AI-powered features. My day-to-day background is in multi-tenant SaaS: I've built and run production systems at <strong>Darwinbox</strong> (3M+ users) and <strong>Keka HR</strong> (4,000+ client organisations), so I know what it takes to ship software that stays up and scales.</p>\n  <p>For clients, that means you get a developer who thinks about the business outcome first: clear scope, a fixed quote, weekly demos you can click through, clean code you own, and a proper handover at the end. I work across Angular, React, Node.js, .NET, SQL and MongoDB on AWS, and I've built LLM and RAG pipelines that turn messy documents into structured data.</p>\n  <p>I graduated as a Gold Medalist in Computer Science (highest CGPA in my department) and I'm a LeetCode Knight. Try the AI assistant on this page: I built it too, and it can answer questions about my work.</p>\n</div>",
   "education": [
     {
       "institution": "VNR Vignana Jyothi Institute of Engineering & Technology",
@@ -41,7 +41,15 @@
         "Own on-call responsibilities: respond to pages, triage and resolve production incidents; configured Zenduty alerts and monitor Grafana dashboards for proactive issue detection.",
         "Contribute to the Performance Management and Learning modules of the Keka HRMS product; identify and raise bugs through proactive testing and root-cause analysis."
       ],
-      "tech_stack": ["Angular", ".NET", "C#", "SQL Server", "Azure DevOps", "Grafana", "Zenduty"],
+      "tech_stack": [
+        "Angular",
+        ".NET",
+        "C#",
+        "SQL Server",
+        "Azure DevOps",
+        "Grafana",
+        "Zenduty"
+      ],
       "impact": [
         "Delivering features on schedule for 4,000-5,000 client organizations",
         "Improved database performance through stored-procedure optimization",
@@ -65,7 +73,22 @@
         "Developed high-performance Angular and React modules for Time Management (timesheets, attendance, leave management), supporting 10,000+ concurrent users.",
         "Conducted regular code reviews; used GitHub Copilot and Cursor to accelerate coding and testing while manually validating all AI-assisted code before merging."
       ],
-      "tech_stack": ["Node.js", "Python", "MongoDB", "Redis", "Angular", "React", "AWS", "Docker", "Kafka", "REST APIs", "JWT", "RBAC", "LLMs", "RAG"],
+      "tech_stack": [
+        "Node.js",
+        "Python",
+        "MongoDB",
+        "Redis",
+        "Angular",
+        "React",
+        "AWS",
+        "Docker",
+        "Kafka",
+        "REST APIs",
+        "JWT",
+        "RBAC",
+        "LLMs",
+        "RAG"
+      ],
       "impact": [
         "90% reduction in manual index-provisioning operations",
         "75% faster release cycles across 1,400+ tenant environments",
@@ -86,7 +109,13 @@
         "Architected core platform features — job listing, search, and matching — for a scalable solution addressing regional unemployment.",
         "Built a job marketplace platform — NagaConnect — connecting local workers with job providers."
       ],
-      "tech_stack": ["React.js", "Node.js", "MySQL", "RBAC", "REST APIs"],
+      "tech_stack": [
+        "React.js",
+        "Node.js",
+        "MySQL",
+        "RBAC",
+        "REST APIs"
+      ],
       "impact": [
         "Built a scalable solution for regional unemployment challenges in Nagaland",
         "Delivered under academic research supervision at IIIT Guwahati"
@@ -95,88 +124,188 @@
   ],
   "projects": [
     {
-      "image": "https://miro.medium.com/v2/resize:fit:1100/format:webp/1*H20Gumbv6J7ae3shR0Liww.png",
       "name": "LLM-Based HR Document Intelligence System",
       "description": "AI-powered HR insights system leveraging LLM prompt engineering, RAG, and vector search to convert large-scale unstructured HR documents into structured, queryable tasks.",
-      "tech_stack": ["Angular", "Node.js", "MongoDB", "AWS S3", "Kafka", "SSE", "LLMs", "RAG", "Prompt Engineering"],
+      "tech_stack": [
+        "Angular",
+        "Node.js",
+        "MongoDB",
+        "AWS S3",
+        "Kafka",
+        "SSE",
+        "LLMs",
+        "RAG",
+        "Prompt Engineering"
+      ],
       "highlights": [
         "Reduced manual HR document analysis effort by 70%",
         "Converted unstructured documents into structured tasks at scale via prompt chaining",
         "Event-driven pipeline built on Kafka with real-time task tracking over SSE"
       ],
       "type": "AI / ML",
-      "github": null
+      "github": null,
+      "problem": "HR teams spent hours reading long, unstructured documents to pull out action items.",
+      "solution": "An event-driven pipeline that uses LLM prompt chaining, RAG and vector search to turn documents into structured, trackable tasks, with live progress over SSE.",
+      "result": "Cut manual document review time by 70%."
     },
     {
       "name": "AI Portfolio Assistant",
       "description": "A context-aware chatbot embedded in this portfolio that answers visitor questions on Laxman's behalf, grounded in his real resume, experience, and project data.",
-      "tech_stack": ["Angular", "Node.js", "Express", "Groq LLM API", "REST APIs"],
+      "tech_stack": [
+        "Angular",
+        "Node.js",
+        "Express",
+        "Groq LLM API",
+        "REST APIs"
+      ],
       "highlights": [
         "Answers natural-language questions about experience, skills, and projects using a live LLM",
         "Grounds every response in structured resume/portfolio data via a system-prompt context layer",
         "Gracefully degrades to a rule-based responder when no AI API key is configured"
       ],
       "type": "AI / ML",
-      "github": "https://github.com/laxman0413/portfolio"
+      "github": "https://github.com/laxman0413/portfolio",
+      "problem": "Visitors have questions a static page can't answer, and most won't fill in a contact form to ask.",
+      "solution": "A chatbot on this site that answers in plain English, grounded only in real data, with a rule-based fallback so it never goes dark.",
+      "result": "Live on this page: try the chat button in the corner."
     },
     {
-      "image": "https://substackcdn.com/image/fetch/$s_!XX4R!,w_1456,c_limit,f_webp,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F8533bf77-bf19-4feb-b744-c4c29bd38592_1616x892.jpeg",
       "name": "Redis-Inspired In-Memory Key-Value Store",
       "description": "A thread-safe concurrent in-memory key-value store built in C++, inspired by Redis, supporting core operations with TTL-based expiration.",
-      "tech_stack": ["C++", "Multithreading", "Mutex", "Data Structures"],
+      "tech_stack": [
+        "C++",
+        "Multithreading",
+        "Mutex",
+        "Data Structures"
+      ],
       "highlights": [
         "Supports SET/GET/DELETE operations at O(1) average time complexity",
         "TTL-based key expiration with background cleanup worker thread",
         "Thread-safe using mutex-based concurrency control"
       ],
       "type": "Systems / Infrastructure",
-      "github": "https://github.com/laxman0413/Redis-Cpp-In-Memory-Key-Value-Store"
+      "github": "https://github.com/laxman0413/Redis-Cpp-In-Memory-Key-Value-Store",
+      "problem": "Understanding how high-performance caches like Redis work under concurrent load.",
+      "solution": "A thread-safe key-value store in C++ with O(1) operations, TTL expiry and a background cleanup worker.",
+      "result": "Open source on GitHub, a showcase of low-level performance engineering."
     },
     {
-      "image": "https://images.wondershare.com/democreator/article/web-browser-video-recorder-2.jpg",
       "name": "Browser Screen Recording and Sharing Platform",
       "description": "Browser-based screen recorder with optional voice capture, secure cloud storage, and RBAC-scoped shareable link generation.",
-      "tech_stack": ["Angular", "Node.js", "AWS S3", "Web APIs", "RBAC", "REST APIs"],
+      "tech_stack": [
+        "Angular",
+        "Node.js",
+        "AWS S3",
+        "Web APIs",
+        "RBAC",
+        "REST APIs"
+      ],
       "highlights": [
         "Cut bug reproduction time by 40%",
         "Securely stores recordings in AWS S3",
         "Generates RBAC-scoped shareable links"
       ],
       "type": "Full-Stack",
-      "github": null
+      "github": null,
+      "problem": "Support and QA teams lost time trying to reproduce bugs described in text.",
+      "solution": "In-browser screen and voice recording, stored securely on AWS S3, with role-scoped share links.",
+      "result": "Cut bug reproduction time by 40%."
     },
     {
       "name": "Full-Stack E-Commerce Application",
       "description": "A full-stack e-commerce application built to practice production .NET patterns, featuring an Angular storefront, .NET REST APIs, and a relational SQL Server backend.",
-      "tech_stack": [".NET", "C#", "SQL Server", "Angular", "REST APIs"],
+      "tech_stack": [
+        ".NET",
+        "C#",
+        "SQL Server",
+        "Angular",
+        "REST APIs"
+      ],
       "highlights": [
         "Implemented product catalog, cart, and order flows end-to-end",
         "Designed a normalized SQL Server schema for products, orders, and inventory",
         "Built REST APIs in .NET consumed by an Angular frontend"
       ],
       "type": "Full-Stack",
-      "github": null
+      "github": null,
+      "problem": "A store needs a catalogue, cart and order flow that stay consistent as orders grow.",
+      "solution": "An Angular storefront on .NET REST APIs with a normalised SQL Server schema for products, orders and inventory.",
+      "result": "End-to-end catalogue, cart and checkout flow."
     }
   ],
   "skills": [
-    { "name": "Angular", "icon": "angular" },
-    { "name": "React.js", "icon": "react" },
-    { "name": "Node.js", "icon": "nodejs" },
-    { "name": "Express.js", "icon": "express" },
-    { "name": ".NET / C#", "icon": "dotnet" },
-    { "name": "TypeScript", "icon": "typescript" },
-    { "name": "JavaScript", "icon": "javascript" },
-    { "name": "Java", "icon": "java" },
-    { "name": "Python", "icon": "python" },
-    { "name": "C++", "icon": "cpp" },
-    { "name": "SQL", "icon": "sql" },
-    { "name": "MongoDB", "icon": "mongodb" },
-    { "name": "Redis", "icon": "redis" },
-    { "name": "Kafka", "icon": "kafka" },
-    { "name": "AWS", "icon": "aws" },
-    { "name": "Docker", "icon": "docker" },
-    { "name": "Kubernetes", "icon": "kubernetes" },
-    { "name": "Git", "icon": "git" }
+    {
+      "name": "Angular",
+      "icon": "angular"
+    },
+    {
+      "name": "React.js",
+      "icon": "react"
+    },
+    {
+      "name": "Node.js",
+      "icon": "nodejs"
+    },
+    {
+      "name": "Express.js",
+      "icon": "express"
+    },
+    {
+      "name": ".NET / C#",
+      "icon": "dotnet"
+    },
+    {
+      "name": "TypeScript",
+      "icon": "typescript"
+    },
+    {
+      "name": "JavaScript",
+      "icon": "javascript"
+    },
+    {
+      "name": "Java",
+      "icon": "java"
+    },
+    {
+      "name": "Python",
+      "icon": "python"
+    },
+    {
+      "name": "C++",
+      "icon": "cpp"
+    },
+    {
+      "name": "SQL",
+      "icon": "sql"
+    },
+    {
+      "name": "MongoDB",
+      "icon": "mongodb"
+    },
+    {
+      "name": "Redis",
+      "icon": "redis"
+    },
+    {
+      "name": "Kafka",
+      "icon": "kafka"
+    },
+    {
+      "name": "AWS",
+      "icon": "aws"
+    },
+    {
+      "name": "Docker",
+      "icon": "docker"
+    },
+    {
+      "name": "Kubernetes",
+      "icon": "kubernetes"
+    },
+    {
+      "name": "Git",
+      "icon": "git"
+    }
   ],
   "achievements": [
     {
@@ -204,11 +333,124 @@
     "current_role": "Software Engineer",
     "current_company": "Keka HR",
     "total_experience_years": 1.5,
-    "domain_focus": ["Full-Stack Engineering", "Distributed Systems", "SaaS Platforms", "AI/ML Integration"],
-    "open_to": ["Full-time SWE roles", "Full-stack roles", "Backend-focused roles", "Platform Engineering"],
-    "target_roles": ["Software Engineer II", "Full-Stack Engineer", "Backend Engineer"],
-    "target_companies": ["Rippling", "Stripe", "Razorpay", "Zepto", "CRED"],
-    "profile_generated": "2026-09-25"
+    "domain_focus": [
+      "Full-stack web apps",
+      "AI features and chatbots",
+      "APIs and back-end systems",
+      "SaaS platforms"
+    ],
+    "open_to": [
+      "Freelance web development projects",
+      "Fixed-price and hourly contracts",
+      "Monthly maintenance retainers"
+    ],
+    "profile_generated": "2026-09-25",
+    "target_clients": [
+      "Startups and SMBs in the US and UK",
+      "Agencies needing extra development capacity"
+    ]
   },
-  "resumeUrl": "assets/resume/Laxman-Reddy-Vennam-Resume.pdf"
+  "freelance": {
+    "headline": "I help startups and growing businesses in the US and UK ship web apps, AI features and APIs",
+    "availability": "Accepting new projects",
+    "timezone": "Remote from India (IST). I overlap with UK business hours and US East Coast mornings, with written updates every working day.",
+    "bookingUrl": "",
+    "bookingLabel": "Book a free 20-min call",
+    "stats": [
+      {
+        "value": "3M+",
+        "label": "users on platforms I've built for"
+      },
+      {
+        "value": "1,400+",
+        "label": "tenant environments I've shipped to"
+      },
+      {
+        "value": "70%",
+        "label": "less manual work from an AI pipeline I built"
+      },
+      {
+        "value": "Gold",
+        "label": "Medalist, B.Tech Computer Science"
+      }
+    ],
+    "services": [
+      {
+        "title": "Web apps and MVPs",
+        "description": "Take an idea or a spec to a working product: dashboards, client portals, booking systems, SaaS MVPs.",
+        "deliverables": [
+          "Angular or React front end",
+          "Node.js or .NET back end",
+          "Auth, payments, admin panel",
+          "Deployed on AWS, Render or Vercel"
+        ]
+      },
+      {
+        "title": "AI features and chatbots",
+        "description": "Add useful AI to your product or website: support chatbots, document Q&A, data extraction and automation with LLMs.",
+        "deliverables": [
+          "Chatbots grounded in your data",
+          "RAG and vector search",
+          "Document and email automation",
+          "Cost-aware LLM setup"
+        ]
+      },
+      {
+        "title": "APIs and back-end systems",
+        "description": "Reliable REST APIs, integrations and background jobs that connect your tools and scale with your business.",
+        "deliverables": [
+          "REST APIs and webhooks",
+          "Third-party integrations",
+          "MongoDB, SQL Server, PostgreSQL",
+          "Queues and scheduled jobs"
+        ]
+      },
+      {
+        "title": "Fixes, speed-ups and maintenance",
+        "description": "Inherited a slow or buggy app? I'll find the root cause, fix it and keep it healthy with a monthly retainer.",
+        "deliverables": [
+          "Bug fixing and code audits",
+          "Database and page-speed tuning",
+          "Monitoring and alerts",
+          "Ongoing monthly support"
+        ]
+      }
+    ],
+    "process": [
+      {
+        "step": "Free intro call",
+        "description": "20 minutes to understand your goal, timeline and budget. No obligation."
+      },
+      {
+        "step": "Fixed quote in 48 hours",
+        "description": "A written scope with milestones, price and delivery dates, so there are no surprises."
+      },
+      {
+        "step": "Build with weekly demos",
+        "description": "You see working software every week and can give feedback before anything is final."
+      },
+      {
+        "step": "Launch and handover",
+        "description": "Deployment, documentation and full ownership of the code. Support is available after launch."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How do payments work?",
+        "a": "Fixed-price projects are split into milestones, usually 30% upfront and the rest on delivery of each milestone. I invoice in USD or GBP through Wise, PayPal or Upwork."
+      },
+      {
+        "q": "Who owns the code?",
+        "a": "You do. All code, designs and accounts are transferred to you on final payment, and I'm happy to sign an NDA before we start."
+      },
+      {
+        "q": "How do we handle the time difference?",
+        "a": "I overlap with UK working hours and US East Coast mornings, reply to messages within one business day, and send a short written update every working day."
+      },
+      {
+        "q": "Can you start small?",
+        "a": "Yes. Many clients start with a fixed-price task such as a bug fix, a landing page or an integration before trusting me with a bigger build."
+      }
+    ]
+  }
 }

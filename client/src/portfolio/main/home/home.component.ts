@@ -12,6 +12,10 @@ import { PortfolioData } from '../../data/portfolio.models';
 export class HomeComponent {
   @Input() portfolio!: PortfolioData;
 
+  get firstName(): string {
+    return this.portfolio?.personal.name.split(' ')[0] ?? '';
+  }
+
   get roleParts(): string[] {
     return this.portfolio?.personal.role.split(' ') ?? [];
   }
@@ -23,6 +27,11 @@ export class HomeComponent {
 
   get roleSecondary(): string {
     const parts = this.roleParts;
-    return parts.at(-1) ?? '';
+    return parts.length > 1 ? parts.at(-1) ?? '' : '';
+  }
+
+  /** External booking page when configured, otherwise the on-page contact form. */
+  get bookingHref(): string {
+    return this.portfolio?.freelance.bookingUrl || '#contact';
   }
 }

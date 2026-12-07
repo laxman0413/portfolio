@@ -43,6 +43,8 @@ main {
 
 .menu-toggle {
     cursor: pointer;
+    text-decoration: none;
+    font-weight: 600;
     transition: transform 0.18s ease;
 
     &:hover,

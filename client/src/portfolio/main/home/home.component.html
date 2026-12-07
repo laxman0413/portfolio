@@ -1,15 +1,23 @@
-<div class="home">
+<div class="home" id="home">
 	<div class="left-section">
 		<div class="info">
-			<p class="greeting">Hello I’am <strong>{{ portfolio.personal.name }}</strong>.</p>
+			<p class="availability"><span class="dot" aria-hidden="true"></span>{{ portfolio.freelance.availability }}</p>
+			<h1 class="greeting">Hi, I'm <strong>{{ firstName }}</strong>.</h1>
 			<p class="title">
 				<span class="title-primary">{{ rolePrimary }}</span>
 				<span class="title-outline">{{ roleSecondary }}</span>
 			</p>
-			<p class="location">Based In <strong>{{ portfolio.personal.location.country }}.</strong></p>
+			<p class="headline">{{ portfolio.freelance.headline }}.</p>
 		</div>
 		<div class="short-intro">
 			<p>{{ portfolio.summary }}</p>
+			<p class="timezone">{{ portfolio.freelance.timezone }}</p>
+		</div>
+		<div class="cta-row">
+			<a class="cta cta--primary" [href]="bookingHref" [attr.target]="portfolio.freelance.bookingUrl ? '_blank' : null" rel="noreferrer">
+				{{ portfolio.freelance.bookingLabel }}
+			</a>
+			<a class="cta" href="#projects">See my work</a>
 		</div>
 		<div class="social-links" aria-label="Social links">
 			<a class="social-link social-link--filled" href="{{ portfolio.personal.github }}" target="_blank" rel="noreferrer" aria-label="GitHub">
@@ -29,15 +37,18 @@
 					<path d="M4 5.5h16c.8 0 1.5.7 1.5 1.5v10c0 .8-.7 1.5-1.5 1.5H4A1.5 1.5 0 0 1 2.5 17V7c0-.8.7-1.5 1.5-1.5Zm0 2 8 5 8-5v-.5H4v.5Zm16 9.5V9.9l-7.5 4.7c-.3.2-.7.2-1 0L4 9.9V17h16Z"/>
 				</svg>
 			</a>
-
-			<a class="social-link" href="#contact" aria-label="Contact section">
-				<svg viewBox="0 0 24 24" aria-hidden="true">
-					<path d="M12 3.2 3.5 10v11.3h5.4v-6.4h5.2v6.4h5.4V10L12 3.2Zm0 3 6 4.8v8.3h-2.4v-6.4H8.4v6.4H6V11L12 6.2Z"/>
-				</svg>
-			</a>
 		</div>
 	</div>
 	<div class="right-section hidden lg:flex">
-		<img src="assets/Illustrations/home.png" alt="Profile illustration" class="profile-pic">
+		<img src="assets/Illustrations/home.png" alt="Illustration of Laxman at work" class="profile-pic">
 	</div>
+</div>
+
+<div class="stats-band" aria-label="Track record in numbers">
+	@for (stat of portfolio.freelance.stats; track stat.label) {
+		<div class="stat">
+			<span class="stat-value">{{ stat.value }}</span>
+			<span class="stat-label">{{ stat.label }}</span>
+		</div>
+	}
 </div>

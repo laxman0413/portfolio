@@ -5,10 +5,30 @@ function getFallbackReply(message, data) {
     const q = message.toLowerCase();
 
     if (/^\s*(hi|hello|hey|yo)\b/.test(q) && q.length < 25) {
-      return `Hey! I'm ${name}'s portfolio assistant. Ask me about his experience, projects, skills, or how to reach him.`;
+      return `Hey! I'm ${name}'s portfolio assistant. Ask me what he can build for you, how projects work, his past work, or how to get a quote.`;
     }
 
-    if (/(contact|email|reach|hire|linkedin|github)/.test(q)) {
+    const freelance = data.freelance || {};
+    const nextStep = freelance.bookingUrl
+      ? `You can book a free 20-minute call at ${freelance.bookingUrl}, or use the contact form at the bottom of this page.`
+      : `The quickest way to start is the contact form at the bottom of this page, or email ${data.personal.email}.`;
+
+    if (/(price|pricing|cost|rate|budget|quote|charge|how much|payment|pay)/.test(q)) {
+      return `${name} works on fixed quotes split into milestones, so you know the price before work starts. Share a little about your project and he'll send a written quote within 48 hours. ${nextStep}`;
+    }
+
+    if (/(service|offer|build|help|website|web app|mvp|chatbot|\bai\b|api|maintenance|fix)/.test(q)) {
+      const titles = (freelance.services || []).map((s) => s.title);
+      return titles.length
+        ? `${name} helps with: ${titles.join('; ')}. ${nextStep}`
+        : nextStep;
+    }
+
+    if (/(time ?zone|timezone|hours|availability|available|uk|us|usa|america|britain)/.test(q)) {
+      return `${freelance.timezone || `${name} works remotely and replies within one business day.`} ${freelance.availability ? `${freelance.availability}.` : ''}`.trim();
+    }
+
+    if (/(contact|email|reach|hire|linkedin|github|start|call)/.test(q)) {
       return `You can reach ${name} at ${data.personal.email}, or find him on GitHub (${data.personal.github}) and LinkedIn (${data.personal.linkedin}). There's also a contact form further down this page.`;
     }
 
@@ -51,11 +71,7 @@ function getFallbackReply(message, data) {
         : `I don't have achievements loaded right now — check the Achievements section further down this page.`;
     }
 
-    if (/(resume|cv)/.test(q)) {
-      return `You can download ${name}'s resume using the "Resume" button at the top of this page.`;
-    }
-
-    return `I can share details about ${name}'s experience, projects, skills, education, or how to contact him — what would you like to know?`;
+    return `I can tell you what ${name} can build for you, how a project works, his past work, or how to get a quote. What are you working on?`;
   } catch (error) {
     console.error('Fallback responder failed:', error.message);
     return `I'm having trouble answering that right now — please use the contact form further down this page to reach ${name} directly.`;
